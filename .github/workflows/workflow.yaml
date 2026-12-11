@@ -34,9 +34,9 @@ jobs:
     # legte ihn auf runner-1, und jeder Check hier wartete — waehrend
     # kind-testing-runner-2 mit identischen Labels danebenstand und idle war.
     #
-    # kind-testing-labda tragen beide Runner. Damit nimmt der Job, wer frei
+    # kind-testing-labul tragen beide Runner. Damit nimmt der Job, wer frei
     # ist, und ein einzelner offline gegangener Runner blockiert nichts mehr.
-    runs-on: kind-testing-labda
+    runs-on: kind-testing-labul
     steps:
       - name: Get Modified Files by PullRequest
         id: changed-files
@@ -57,7 +57,7 @@ jobs:
 
   renovate-annotations:
     name: Templated chart versions are visible to Renovate
-    # GitHub-hosted, nicht kind-testing-labda: der Job braucht weder Cluster
+    # GitHub-hosted, nicht kind-testing-labul: der Job braucht weder Cluster
     # noch machineshop, und auf den self-hosted Runnern scheitert
     # actions/checkout beim Aufraeumen des Workspace an
     # .claude/skills — das Verzeichnis ist im Repo getrackt und liegt dort
@@ -78,7 +78,7 @@ jobs:
     with:
       environment-name: k8s
       # Gruppenlabel wie oben — siehe die Begruendung bei Analyze-Changed-Charts.
-      runs-on: kind-testing-labda
+      runs-on: kind-testing-labul
       continue-error: true
       yamllint-version: 1
       lintprofile-path: .yamllint
