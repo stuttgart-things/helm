@@ -616,8 +616,6 @@ helmfiles:
                   APP_BASE_URL: https://backstage.<CLUSTER-DOMAIN>
                   BACKEND_BASE_URL: https://backstage.<CLUSTER-DOMAIN>
                   CORS_ORIGIN: https://backstage.<CLUSTER-DOMAIN>
-                  CLAIM_MACHINERY_API_URL: https://claim-api.<CLUSTER-DOMAIN>
-                  CLAIM_MACHINERY_REGISTRY_URL: https://registry-api.<CLUSTER-DOMAIN>
                   AUTH_ENVIRONMENT: development
                   GITHUB_TOKEN: <GITHUB-TOKEN>
                   GITHUB_CLIENT_ID: <GITHUB-CLIENT-ID>
@@ -649,22 +647,6 @@ helmfiles:
             github:
               - host: github.com
                 token: ${GITHUB_TOKEN}
-          proxy:
-            endpoints:
-              '/claim-machinery':
-                target: ${CLAIM_MACHINERY_API_URL:-https://claim-api.idp.kubermatic.sva.dev}
-                changeOrigin: true
-                pathRewrite:
-                  '^/api/proxy/claim-machinery': ''
-                allowedHeaders: ['*']
-                credentials: 'dangerously-allow-unauthenticated'
-              '/machinery-registry':
-                target: ${CLAIM_MACHINERY_REGISTRY_URL:-https://claim-api.idp.kubermatic.sva.dev}
-                changeOrigin: true
-                pathRewrite:
-                  '^/api/proxy/machinery-registry': ''
-                allowedHeaders: ['*']
-                credentials: 'dangerously-allow-unauthenticated'
           techdocs:
             builder: 'local'
             generator:
@@ -683,8 +665,6 @@ helmfiles:
                     resolvers:
                       - resolver: usernameMatchingUserEntityName
           scaffolder: {}
-          claimMachinery:
-            apiUrl: ${CLAIM_MACHINERY_API_URL:-https://claim-api.idp.kubermatic.sva.dev}
           catalog:
             import:
               entityFilename: catalog-info.yaml
@@ -745,8 +725,6 @@ helmfiles:
                   APP_BASE_URL: https://backstage.<CLUSTER-DOMAIN>
                   BACKEND_BASE_URL: https://backstage.<CLUSTER-DOMAIN>
                   CORS_ORIGIN: https://backstage.<CLUSTER-DOMAIN>
-                  CLAIM_MACHINERY_API_URL: https://claim-api.<CLUSTER-DOMAIN>
-                  CLAIM_MACHINERY_REGISTRY_URL: https://registry-api.<CLUSTER-DOMAIN>
                   AUTH_ENVIRONMENT: development
                   GITHUB_TOKEN: <GITHUB-TOKEN>
                   GITHUB_CLIENT_ID: <GITHUB-CLIENT-ID>
@@ -782,22 +760,6 @@ helmfiles:
             github:
               - host: github.com
                 token: ${GITHUB_TOKEN}
-          proxy:
-            endpoints:
-              '/claim-machinery':
-                target: ${CLAIM_MACHINERY_API_URL:-https://claim-api.idp.kubermatic.sva.dev}
-                changeOrigin: true
-                pathRewrite:
-                  '^/api/proxy/claim-machinery': ''
-                allowedHeaders: ['*']
-                credentials: 'dangerously-allow-unauthenticated'
-              '/machinery-registry':
-                target: ${CLAIM_MACHINERY_REGISTRY_URL:-https://claim-api.idp.kubermatic.sva.dev}
-                changeOrigin: true
-                pathRewrite:
-                  '^/api/proxy/machinery-registry': ''
-                allowedHeaders: ['*']
-                credentials: 'dangerously-allow-unauthenticated'
           techdocs:
             builder: 'local'
             generator:
@@ -816,8 +778,6 @@ helmfiles:
                     resolvers:
                       - resolver: usernameMatchingUserEntityName
           scaffolder: {}
-          claimMachinery:
-            apiUrl: ${CLAIM_MACHINERY_API_URL:-https://claim-api.idp.kubermatic.sva.dev}
           catalog:
             import:
               entityFilename: catalog-info.yaml
